@@ -1,7 +1,7 @@
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center bg-stone-950 px-6 py-16 text-stone-50">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,#292524,transparent_55%),linear-gradient(180deg,#1c1917_0%,#0c0a09_100%)] px-8 py-12 shadow-2xl shadow-black/30 md:px-12 md:py-16">
+    <main className="flex flex-1 px-6 py-16">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 rounded-[2rem] border border-white/10 bg-white/5 px-8 py-12 shadow-2xl shadow-black/20 md:px-12 md:py-16">
         <div className="space-y-4">
           <p className="text-sm font-medium uppercase tracking-[0.3em] text-amber-300/80">
             Next.js 16 Storefront Lab
