@@ -4,7 +4,7 @@ import { CartStatus, CartStatusSkeleton } from "@/components/cart/cart-status";
 
 const navigation = [
   { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
+  { href: "/search", label: "Search" },
   { href: "/checkout", label: "Checkout" },
 ] as const;
 

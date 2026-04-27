@@ -66,7 +66,7 @@ export async function PromotionalBanner() {
           ) : null}
 
           <Link
-            href="/products"
+            href="/search"
             className="inline-flex items-center justify-center rounded-full bg-stone-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-950"
           >
             Shop the sale

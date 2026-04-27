@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { CACHE_TAGS } from "@/lib/cache/tags";
+import { PRODUCT_CATEGORIES, type ProductCategory } from "@/lib/products/categories";
 
 const FALLBACK_PRODUCT_PARAM = "black-crewneck-t-shirt";
 
@@ -12,6 +13,12 @@ type Product = {
   currency: string;
   images: string[];
   category?: string;
+};
+
+type ProductSearchParams = {
+  category?: ProductCategory;
+  limit?: number;
+  search?: string;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -105,6 +112,52 @@ export async function getFeaturedProducts(): Promise<Product[]> {
   }
 }
 
+export async function getProducts({
+  category,
+  limit = 5,
+  search,
+}: ProductSearchParams = {}): Promise<Product[]> {
+  "use cache";
+
+  // Product listing data is catalog content, so it is safe to cache and revalidate
+  // when product data changes.
+  cacheTag(CACHE_TAGS.products);
+  cacheLife("hours");
+
+  const query = new URLSearchParams();
+  query.set("limit", String(limit));
+
+  if (category) {
+    query.set("category", category);
+  }
+
+  if (search) {
+    query.set("search", search);
+  }
+
+  try {
+    console.info(`[products] Fetching product list with query "${query.toString()}".`);
+    const payload = await fetchJson(`/products?${query.toString()}`);
+
+    if (!isRecord(payload) || payload.success !== true || !Array.isArray(payload.data)) {
+      console.warn("[products] Product list response shape was invalid.");
+      return [];
+    }
+
+    const products = payload.data
+      .map(parseProduct)
+      .filter((product): product is Product => product !== null)
+      .slice(0, limit);
+
+    console.info(`[products] Loaded ${products.length} product(s).`);
+
+    return products;
+  } catch {
+    console.error("[products] Unexpected error while fetching product list.");
+    return [];
+  }
+}
+
 export async function getProductByParam(param: string): Promise<Product | null> {
   "use cache";
 
@@ -190,4 +243,5 @@ export async function getProductParams(): Promise<Array<{ param: string }>> {
   }
 }
 
-export type { Product };
+export { PRODUCT_CATEGORIES };
+export type { Product, ProductCategory, ProductSearchParams };

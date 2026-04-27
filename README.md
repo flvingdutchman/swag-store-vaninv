@@ -45,6 +45,8 @@ On the Cart page approach is the same.
 
 Cart actions validate stock one more time before adding/changing items. The logic always validate full requested amount because I assume that stock doesn't change until the order is submitted and items are not yet reserved. Also this comes with a trade-off because the user could add some items to the cart, and keep there for 10 days, but the availability can change meanwhile. But that requires addinional handling which is OOO for our task.
 
+### Search
+
 # 🔒 Protected File — DO NOT MODIFY
 
 - NEVER modify this file.

@@ -150,7 +150,7 @@ export default function CartPage() {
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link
-            href="/products"
+            href="/search"
             className="inline-flex items-center justify-center rounded-full bg-stone-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-950"
           >
             Continue shopping

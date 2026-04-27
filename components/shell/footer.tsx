@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const footerLinks = [
-  { href: "/products", label: "Browse catalog" },
+  { href: "/search", label: "Browse catalog" },
   { href: "/checkout", label: "Order intent" },
   { href: "/api/cors-demo", label: "CORS demo" },
 ] as const;
