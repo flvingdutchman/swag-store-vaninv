@@ -80,7 +80,6 @@ export async function getFeaturedProducts(): Promise<Product[]> {
   // Featured products are catalog content, so they are good candidates for cache tags
   // and periodic revalidation instead of request-time fetching.
   cacheTag(CACHE_TAGS.products);
-  cacheTag(CACHE_TAGS.featuredProducts);
   cacheLife("hours");
 
   try {

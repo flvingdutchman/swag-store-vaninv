@@ -1,5 +1,10 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import {
+  ProductStockPanel,
+  ProductStockPanelSkeleton,
+} from "@/components/products/product-stock-panel";
 import { getProductByParam, getProductParams } from "@/lib/api/products";
 
 type ProductDetailPageProps = {
@@ -69,6 +74,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               Product details will be expanded in the next UI pass.
             </p>
           )}
+
+          <Suspense fallback={<ProductStockPanelSkeleton />}>
+            <ProductStockPanel productId={product.id} />
+          </Suspense>
         </div>
       </article>
     </main>

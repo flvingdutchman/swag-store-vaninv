@@ -21,7 +21,12 @@ Featured Products are rendered on the server. I decided that they should use cac
 
 ### Product Detail Page
 
-The product information page is server side rendered, uses cache, uses static generation for the first 100 products (for local builds there's a fallback static value)
+The product information page is server side rendered, uses cache, uses static generation for the first 100 products (for local builds there's a fallback static value).
+
+For the stock availability I decided to use approach with an island, to retrive information real-time.
+There's also client-side component with Add to Cart button that looks to the availability value. For the performance and simplicity sake I don't check availability one more time before adding to the cart (I don't know, maybe the page was open for 10-12 hours and availability has changed, I assume endpoint can validate it), but that's a reasonable trade off.
+
+###
 
 # 🔒 Protected File — DO NOT MODIFY
 
