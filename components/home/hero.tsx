@@ -22,9 +22,8 @@ const previews = [
 ] as const;
 
 export function Hero() {
-  // This hero is fully static, so it is a good fit for static rendering and caching.
   return (
-    <section className="mx-auto w-full max-w-6xl rounded-[2rem] border border-stone-200/80 bg-white/90 px-6 py-8 shadow-[0_30px_80px_rgba(148,163,184,0.18)] sm:px-8 sm:py-10 lg:px-12 lg:py-14">
+    <section className="mx-auto w-full max-w-6xl rounded-4xl border border-stone-200/80 bg-white/90 px-6 py-8 shadow-[0_30px_80px_rgba(148,163,184,0.18)] sm:px-8 sm:py-10 lg:px-12 lg:py-14">
       <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <div className="flex flex-col justify-center">
           <p className="inline-flex w-fit rounded-full border border-stone-200 bg-stone-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.26em] text-stone-700">
@@ -36,7 +35,8 @@ export function Hero() {
               Built for Developers Who Ship
             </h1>
             <p className="max-w-2xl text-base leading-8 text-stone-600 sm:text-lg">
-              Premium swag for engineers, creators, and people who care about craft.
+              Premium swag for engineers, creators, and people who care about
+              craft.
             </p>
           </header>
 
@@ -60,8 +60,11 @@ export function Hero() {
           </p>
         </div>
 
-        <div aria-label="Featured product previews" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
-          <article className="flex min-h-[280px] flex-col justify-between rounded-[1.5rem] border border-stone-200 bg-[linear-gradient(180deg,#ffffff_0%,#f4f4f5_100%)] p-5 sm:col-span-2">
+        <div
+          aria-label="Featured product previews"
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2"
+        >
+          <article className="flex min-h-[280px] flex-col justify-between rounded-4xl border border-stone-200 bg-[linear-gradient(180deg,#ffffff_0%,#f4f4f5_100%)] p-5 sm:col-span-2">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">
@@ -87,13 +90,15 @@ export function Hero() {
               </div>
             </div>
 
-            <p className="mt-6 max-w-sm text-sm leading-7 text-stone-600">{previews[0].detail}</p>
+            <p className="mt-6 max-w-sm text-sm leading-7 text-stone-600">
+              {previews[0].detail}
+            </p>
           </article>
 
           {previews.slice(1).map((preview) => (
             <article
               key={preview.name}
-              className="flex min-h-[220px] flex-col justify-between rounded-[1.5rem] border border-stone-200 bg-stone-50/80 p-5"
+              className="flex min-h-55 flex-col justify-between rounded-4xl border border-stone-200 bg-stone-50/80 p-5"
             >
               <div className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">
@@ -109,7 +114,9 @@ export function Hero() {
                 className={`mt-6 h-24 rounded-[1.25rem] bg-linear-to-br ${preview.accent} shadow-sm`}
               />
 
-              <p className="mt-4 text-sm leading-7 text-stone-600">{preview.detail}</p>
+              <p className="mt-4 text-sm leading-7 text-stone-600">
+                {preview.detail}
+              </p>
             </article>
           ))}
         </div>
