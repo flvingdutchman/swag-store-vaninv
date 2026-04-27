@@ -53,6 +53,7 @@ export async function getPromotion(): Promise<Promotion | null> {
   const baseUrl = process.env.API_BASE_URL;
 
   if (!baseUrl) {
+    console.warn("[promotions] Missing API_BASE_URL. Returning no promotion.");
     return null;
   }
 
@@ -63,6 +64,8 @@ export async function getPromotion(): Promise<Promotion | null> {
   }
 
   try {
+    console.info("[promotions] Fetching current promotion from API.");
+
     const response = await fetch(`${baseUrl}/promotions`, {
       cache: "no-store",
       headers,
@@ -70,17 +73,29 @@ export async function getPromotion(): Promise<Promotion | null> {
     });
 
     if (!response.ok) {
+      console.warn(`[promotions] Request failed with status ${response.status}. Returning no promotion.`);
       return null;
     }
 
     const payload: unknown = await response.json();
 
     if (!isRecord(payload) || payload.success !== true) {
+      console.warn("[promotions] Response shape was invalid. Returning no promotion.");
       return null;
     }
 
-    return parsePromotion(payload.data);
+    const promotion = parsePromotion(payload.data);
+
+    if (!promotion) {
+      console.warn("[promotions] Promotion payload was invalid. Returning no promotion.");
+      return null;
+    }
+
+    console.info(`[promotions] Loaded promotion: ${promotion.title}.`);
+
+    return promotion;
   } catch {
+    console.error("[promotions] Unexpected error while fetching promotion.");
     return null;
   }
 }

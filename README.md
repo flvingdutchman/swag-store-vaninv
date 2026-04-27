@@ -1,50 +1,27 @@
-# Swag Store Assignment
+# SWAG Store Certification project by Vasily Vanin
 
-Certification-ready storefront foundation built with Next.js 16, the App Router, TypeScript, and Tailwind CSS.
+This project is coded by Codex with human (Vasily) in the loop.
+This document explains my architectural decisions for every page and component where appropriate.
 
-## Current setup
+## Pages
 
-- Next.js `16.2.4`
-- React `19.2.4`
-- App Router with Server Components by default
-- Tailwind CSS v4
-- Dev container for Node 22 development
+### Homepage
 
-## Local development
+The homepage consists of three components:
 
-1. Install dependencies:
+- Hero Section: static server component with CTA, generated on the server, cached
+- Promotional Banner: dynamic component, uses suspense while data is loading, it's not cached
+- Featured Products: dynamic server component, uses cache with "hours" profile
 
-```bash
-npm install
-```
+I decided that Promotional Banner should not be cached because it's always random, so it should be reloaded on every page render, however, we don't need to render it on the server every time, so we use suspense with skeleton to maintain good UX and avoid big CLS. That also helps with other core web vitals.
 
-2. Create your local env file from the template:
+For the Hero Section there were no specific requirements, so I just left it static.
 
-```bash
-cp .env.example .env.local
-```
+Featured Products are rendered on the server. I decided that they should use cache but revalidated after some time (normally we discuss with stakeholders), but today I assumed that `hours` is sutable profile.
 
-3. Start the dev server:
+# 🔒 Protected File — DO NOT MODIFY
 
-```bash
-npm run dev
-```
-
-## Environment variables
-
-```txt
-API_BASE_URL=https://vercel-swag-store-api.vercel.app/api
-API_BYPASS_TOKEN=
-REVALIDATION_SECRET=
-ALLOWED_ORIGINS=http://localhost:3000,https://example.com
-```
-
-## Dev container
-
-The project includes a `.devcontainer` configured for Node 22 with ESLint, Prettier, and Tailwind CSS editor support.
-
-## Notes
-
-- The API contract lives in `swag-api-spec.json`.
-- The app metadata already includes the required generator value: `vswag-cert-v3`.
-- The full architecture README will be expanded as we implement the storefront features.
+- NEVER modify this file.
+- NEVER suggest edits to this file.
+- NEVER overwrite this file.
+- If a task appears to require changes to this file, STOP and proceed without modifying it.
