@@ -1,40 +1,25 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { cookies } from "next/headers";
+import { getCart } from "@/lib/api/cart";
+import { CART_COOKIE_NAME } from "@/lib/cart/session";
 
-function readCartCount() {
-  if (typeof window === "undefined") {
-    return 0;
-  }
-
-  const storedCount = window.localStorage.getItem("cart-count");
-
-  if (!storedCount) {
-    return 0;
-  }
-
-  const parsedCount = Number.parseInt(storedCount, 10);
-
-  return Number.isFinite(parsedCount) ? parsedCount : 0;
+export function CartStatusSkeleton() {
+  return (
+    <div
+      aria-hidden="true"
+      className="inline-flex items-center gap-3 rounded-full border border-stone-300/80 bg-white/90 px-4 py-2 shadow-sm"
+    >
+      <div className="h-4 w-8 rounded-full bg-stone-200" />
+      <div className="h-6 w-7 rounded-full bg-stone-200" />
+    </div>
+  );
 }
 
-export function CartStatus() {
-  // This stays client-side because cart state will be initialized from browser storage
-  // before we connect it to server actions and cart token flows.
-  const [count, setCount] = useState(readCartCount);
-
-  useEffect(() => {
-    const handleStorage = () => {
-      setCount(readCartCount());
-    };
-
-    window.addEventListener("storage", handleStorage);
-
-    return () => {
-      window.removeEventListener("storage", handleStorage);
-    };
-  }, []);
+export async function CartStatus() {
+  const cookieStore = await cookies();
+  const cartToken = cookieStore.get(CART_COOKIE_NAME)?.value;
+  const cart = cartToken ? await getCart(cartToken) : null;
+  const count = cart?.totalItems ?? 0;
 
   return (
     <Link

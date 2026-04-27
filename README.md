@@ -32,6 +32,8 @@ For the Cart I decided to stick to server first approach. So all the cart reques
 To handle session we use httpOnly cookie so the JS can't access it, and it's sent automatically but the browser with all API requests.
 We use sameSite: "strict" because we don't land users from external sources and we don't send requests to other origins, where this cookie can be needed.
 
+Cart Status in the header now streamed from the backend.
+
 # 🔒 Protected File — DO NOT MODIFY
 
 - NEVER modify this file.

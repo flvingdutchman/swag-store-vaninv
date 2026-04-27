@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import Link from "next/link";
-import { CartStatus } from "@/components/cart/cart-status";
+import { CartStatus, CartStatusSkeleton } from "@/components/cart/cart-status";
 
 const navigation = [
   { href: "/", label: "Home" },
@@ -36,7 +37,9 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-3">
-          <CartStatus />
+          <Suspense fallback={<CartStatusSkeleton />}>
+            <CartStatus />
+          </Suspense>
         </div>
       </div>
     </header>
