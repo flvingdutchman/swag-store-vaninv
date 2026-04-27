@@ -24,6 +24,15 @@ type Cart = {
   currency: string;
 };
 
+type AddToCartResult =
+  | {
+      status: "success";
+      cart: Cart;
+    }
+  | {
+      status: "invalid-token" | "error";
+    };
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
@@ -218,4 +227,72 @@ export async function getCart(cartToken: string): Promise<Cart | null> {
   }
 }
 
-export type { Cart, CartItem, CartProduct };
+export async function addItemToCart(
+  cartToken: string,
+  productId: string,
+  quantity: number,
+): Promise<AddToCartResult> {
+  noStore();
+
+  if (!process.env.API_BASE_URL) {
+    console.warn("[cart] Missing API_BASE_URL. Unable to add item to cart.");
+    return { status: "error" };
+  }
+
+  try {
+    console.info(`[cart] Adding ${quantity} of "${productId}" to cart.`);
+    const response = await fetchApi("/cart", {
+      method: "POST",
+      cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+        "x-cart-token": cartToken,
+      },
+      body: JSON.stringify({
+        productId,
+        quantity,
+      }),
+    });
+
+    if (!response) {
+      console.warn("[cart] Cart add request could not be created.");
+      return { status: "error" };
+    }
+
+    if (response.status === 404) {
+      console.warn("[cart] Cart token was invalid while adding item.");
+      return { status: "invalid-token" };
+    }
+
+    if (!response.ok) {
+      console.warn(`[cart] Add to cart failed with status ${response.status}.`);
+      return { status: "error" };
+    }
+
+    const payload: unknown = await response.json();
+
+    if (!isRecord(payload) || payload.success !== true) {
+      console.warn("[cart] Add to cart response shape was invalid.");
+      return { status: "error" };
+    }
+
+    const cart = parseCart(payload.data);
+
+    if (!cart) {
+      console.warn("[cart] Add to cart payload was invalid.");
+      return { status: "error" };
+    }
+
+    console.info(`[cart] Cart updated successfully. Total items: ${cart.totalItems}.`);
+
+    return {
+      status: "success",
+      cart,
+    };
+  } catch {
+    console.error("[cart] Unexpected error while adding item to cart.");
+    return { status: "error" };
+  }
+}
+
+export type { AddToCartResult, Cart, CartItem, CartProduct };

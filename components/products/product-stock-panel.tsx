@@ -57,7 +57,7 @@ export async function ProductStockPanel({ productId }: ProductStockPanelProps) {
           <h2 className="text-base font-semibold text-stone-950">Availability</h2>
           <StockMessage label="Stock information is temporarily unavailable" tone="neutral" />
         </div>
-        <PurchaseControls maxQuantity={0} disabled />
+        <PurchaseControls productId={productId} maxQuantity={0} disabled />
       </section>
     );
   }
@@ -76,7 +76,7 @@ export async function ProductStockPanel({ productId }: ProductStockPanelProps) {
         <h2 className="text-base font-semibold text-stone-950">Availability</h2>
         <StockMessage label={stockLabel} tone={stockTone} />
       </div>
-      <PurchaseControls maxQuantity={stock.stock} disabled={!stock.inStock} />
+      <PurchaseControls productId={productId} maxQuantity={stock.stock} disabled={!stock.inStock} />
     </section>
   );
 }
