@@ -1,7 +1,7 @@
 # SWAG Store Certification project by Vasily Vanin
 
 This project is coded by Codex with human (Vasily) in the loop.
-This document explains my architectural decisions for every page and component where appropriate.
+This document explains my architectural decisions for every page and component where appropriate. I was doing some experiments that are not required for the certification, but needed for my production project, that's why you can find some security and cache-invalidation stuff here. Hope that's okay.
 
 ## Pages
 
@@ -17,7 +17,11 @@ I decided that Promotional Banner should not be cached because it's always rando
 
 For the Hero Section there were no specific requirements, so I just left it static.
 
-Featured Products are rendered on the server. I decided that they should use cache but revalidated after some time (normally we discuss with stakeholders), but today I assumed that `hours` is sutable profile.
+Featured Products are rendered on the server. I decided that they should use cache but revalidated after some time (normally we discuss with stakeholders), but today I assumed that `hours` is sutable profile. Also added a tag to invalidate the cache for featured products. In real life we need it as we schedule product releases.
+
+### Product Detail Page
+
+The product information page is server side rendered, uses cache, uses static generation for the first 100 products (for local builds there's a fallback static value)
 
 # 🔒 Protected File — DO NOT MODIFY
 
