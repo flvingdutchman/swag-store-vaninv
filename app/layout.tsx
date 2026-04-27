@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#171719",
+  themeColor: "#f8f5ef",
 };
 
 export default function RootLayout({
@@ -20,8 +20,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full bg-stone-950 text-stone-50">
-        <div className="flex min-h-full flex-col bg-[radial-gradient(circle_at_top,#292524,transparent_40%),linear-gradient(180deg,#1c1917_0%,#0c0a09_100%)]">
+      <body className="min-h-full bg-background text-foreground">
+        <div className="flex min-h-full flex-col bg-[radial-gradient(circle_at_top,#fff8e8,transparent_38%),linear-gradient(180deg,#fbf8f2_0%,#f4efe6_100%)]">
           <Header />
           <div className="flex flex-1 flex-col">{children}</div>
           <Footer />
