@@ -1,8 +1,9 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import { addItemToCart, createCartSession } from "@/lib/api/cart";
-import { getProductStock } from "@/lib/api/stock";
+import { validateQuantityAgainstLiveStock } from "@/lib/cart/quantity";
 import { CART_COOKIE_NAME, cartCookieOptions } from "@/lib/cart/session";
 import { AddToCartState } from "./types";
 
@@ -11,29 +12,19 @@ export async function addToCartAction(
   _previousState: AddToCartState,
   formData: FormData,
 ): Promise<AddToCartState> {
+  void _previousState;
+
   const quantityValue = formData.get("quantity");
   const quantity = Number.parseInt(String(quantityValue ?? ""), 10);
+  const stockValidation = await validateQuantityAgainstLiveStock(productId, quantity);
 
-  if (!Number.isInteger(quantity) || quantity < 1) {
+  if (stockValidation.status === "error") {
     return {
       status: "error",
-      message: "Choose a valid quantity before adding to cart.",
-    };
-  }
-
-  const stock = await getProductStock(productId);
-
-  if (!stock || !stock.inStock) {
-    return {
-      status: "error",
-      message: "This product is currently unavailable.",
-    };
-  }
-
-  if (quantity > stock.stock) {
-    return {
-      status: "error",
-      message: `Only ${stock.stock} item${stock.stock === 1 ? "" : "s"} available right now.`,
+      message:
+        stockValidation.message === "Choose a valid quantity."
+          ? "Choose a valid quantity before adding to cart."
+          : stockValidation.message,
     };
   }
 
@@ -74,9 +65,11 @@ export async function addToCartAction(
   if (result.status !== "success") {
     return {
       status: "error",
-      message: "We could not add this product to your cart. Please try again.",
+      message: "We could not add this product to your cart. Please try again in a moment.",
     };
   }
+
+  refresh();
 
   return {
     status: "success",

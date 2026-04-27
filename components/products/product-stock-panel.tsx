@@ -20,7 +20,9 @@ function StockMessage({
   } as const;
 
   return (
-    <p className={`inline-flex w-fit rounded-full border px-3 py-2 text-sm font-medium ${toneClasses[tone]}`}>
+    <p
+      className={`inline-flex w-fit rounded-full border px-3 py-2 text-sm font-medium ${toneClasses[tone]}`}
+    >
       {label}
     </p>
   );
@@ -54,8 +56,13 @@ export async function ProductStockPanel({ productId }: ProductStockPanelProps) {
     return (
       <section className="space-y-4 rounded-[1.5rem] border border-stone-200 bg-stone-50/80 p-5">
         <div className="space-y-2">
-          <h2 className="text-base font-semibold text-stone-950">Availability</h2>
-          <StockMessage label="Stock information is temporarily unavailable" tone="neutral" />
+          <h2 className="text-base font-semibold text-stone-950">
+            Availability
+          </h2>
+          <StockMessage
+            label="Stock information is temporarily unavailable"
+            tone="neutral"
+          />
         </div>
         <PurchaseControls productId={productId} maxQuantity={0} disabled />
       </section>
@@ -68,7 +75,11 @@ export async function ProductStockPanel({ productId }: ProductStockPanelProps) {
       ? `Low stock: ${stock.stock} left`
       : `In stock: ${stock.stock} available`;
 
-  const stockTone = !stock.inStock ? "danger" : stock.lowStock ? "warning" : "success";
+  const stockTone = !stock.inStock
+    ? "danger"
+    : stock.lowStock
+      ? "warning"
+      : "success";
 
   return (
     <section className="space-y-4 rounded-[1.5rem] border border-stone-200 bg-stone-50/80 p-5">
@@ -76,7 +87,11 @@ export async function ProductStockPanel({ productId }: ProductStockPanelProps) {
         <h2 className="text-base font-semibold text-stone-950">Availability</h2>
         <StockMessage label={stockLabel} tone={stockTone} />
       </div>
-      <PurchaseControls productId={productId} maxQuantity={stock.stock} disabled={!stock.inStock} />
+      <PurchaseControls
+        productId={productId}
+        maxQuantity={stock.stock}
+        disabled={!stock.inStock}
+      />
     </section>
   );
 }

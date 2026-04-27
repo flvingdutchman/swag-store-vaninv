@@ -77,6 +77,9 @@ export function CartItemControls({ itemId, quantity }: CartItemControlsProps) {
             type="number"
             name="quantity"
             min={1}
+            step={1}
+            inputMode="numeric"
+            required
             defaultValue={quantity}
             className="w-24 rounded-2xl border border-stone-300 bg-white px-4 py-3 text-stone-900 shadow-sm outline-none transition focus:border-stone-950"
           />
