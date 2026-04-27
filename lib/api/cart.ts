@@ -33,6 +33,8 @@ type AddToCartResult =
       status: "invalid-token" | "error";
     };
 
+type MutateCartResult = AddToCartResult;
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
@@ -295,4 +297,113 @@ export async function addItemToCart(
   }
 }
 
-export type { AddToCartResult, Cart, CartItem, CartProduct };
+export async function updateCartItemQuantity(
+  cartToken: string,
+  itemId: string,
+  quantity: number,
+): Promise<MutateCartResult> {
+  noStore();
+
+  if (!process.env.API_BASE_URL) {
+    console.warn("[cart] Missing API_BASE_URL. Unable to update cart item.");
+    return { status: "error" };
+  }
+
+  try {
+    console.info(`[cart] Updating "${itemId}" quantity to ${quantity}.`);
+    const response = await fetchApi(`/cart/${encodeURIComponent(itemId)}`, {
+      method: "PATCH",
+      cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+        "x-cart-token": cartToken,
+      },
+      body: JSON.stringify({ quantity }),
+    });
+
+    if (!response) {
+      return { status: "error" };
+    }
+
+    if (response.status === 404) {
+      return { status: "invalid-token" };
+    }
+
+    if (!response.ok) {
+      console.warn(`[cart] Update cart item failed with status ${response.status}.`);
+      return { status: "error" };
+    }
+
+    const payload: unknown = await response.json();
+
+    if (!isRecord(payload) || payload.success !== true) {
+      return { status: "error" };
+    }
+
+    const cart = parseCart(payload.data);
+
+    if (!cart) {
+      return { status: "error" };
+    }
+
+    return { status: "success", cart };
+  } catch {
+    console.error("[cart] Unexpected error while updating cart item.");
+    return { status: "error" };
+  }
+}
+
+export async function removeCartItem(
+  cartToken: string,
+  itemId: string,
+): Promise<MutateCartResult> {
+  noStore();
+
+  if (!process.env.API_BASE_URL) {
+    console.warn("[cart] Missing API_BASE_URL. Unable to remove cart item.");
+    return { status: "error" };
+  }
+
+  try {
+    console.info(`[cart] Removing "${itemId}" from cart.`);
+    const response = await fetchApi(`/cart/${encodeURIComponent(itemId)}`, {
+      method: "DELETE",
+      cache: "no-store",
+      headers: {
+        "x-cart-token": cartToken,
+      },
+    });
+
+    if (!response) {
+      return { status: "error" };
+    }
+
+    if (response.status === 404) {
+      return { status: "invalid-token" };
+    }
+
+    if (!response.ok) {
+      console.warn(`[cart] Remove cart item failed with status ${response.status}.`);
+      return { status: "error" };
+    }
+
+    const payload: unknown = await response.json();
+
+    if (!isRecord(payload) || payload.success !== true) {
+      return { status: "error" };
+    }
+
+    const cart = parseCart(payload.data);
+
+    if (!cart) {
+      return { status: "error" };
+    }
+
+    return { status: "success", cart };
+  } catch {
+    console.error("[cart] Unexpected error while removing cart item.");
+    return { status: "error" };
+  }
+}
+
+export type { AddToCartResult, Cart, CartItem, CartProduct, MutateCartResult };
