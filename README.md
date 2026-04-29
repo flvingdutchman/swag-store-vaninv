@@ -47,6 +47,12 @@ Cart actions validate stock one more time before adding/changing items. The logi
 
 ### Search
 
+For search I choose hybrid approach. As the search page is using query string to restore state it makes sense to load initial products on the server.
+
+But when use performs search the request is sent from the client side and re-rendered on the client. In real-life I assume that popular searches are cached on the search engine side. So i don't cache anything for search functionality. There's loading component used for better UX and transition api to suspend the component.
+
+It's worth to mention that we usually use search engine for product listings, but as it was not in scope of task, for the sake of time
+
 # 🔒 Protected File — DO NOT MODIFY
 
 - NEVER modify this file.
