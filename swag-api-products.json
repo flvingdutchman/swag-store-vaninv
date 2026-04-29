@@ -1,0 +1,417 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "bottle_001",
+      "name": "Matte Black Stainless Steel Water Bottle",
+      "slug": "matte-black-stainless-steel-water-bottle",
+      "description": "Insulated matte black stainless steel bottle with a solid white equilateral triangle facing upward on the front. Minimal, durable, and travel-ready.",
+      "price": 3500,
+      "currency": "USD",
+      "category": "bottles",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/matte-black-stainless-steel-water-bottle.png"
+      ],
+      "tags": [
+        "black",
+        "minimal",
+        "insulated",
+        "triangle"
+      ],
+      "featured": true,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "tumbler_001",
+      "name": "Matte Black Insulated Tumbler",
+      "slug": "matte-black-insulated-tumbler",
+      "description": "Matte black insulated tumbler with a black lid and a solid white equilateral triangle facing upward printed on the side. Keeps drinks hot or cold with a clean silhouette.",
+      "price": 3200,
+      "currency": "USD",
+      "category": "cups",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/matte-black-insulated-tumbler.png"
+      ],
+      "tags": [
+        "black",
+        "insulated",
+        "tumbler",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "coldcup_001",
+      "name": "Matte Black Reusable Cold Cup + Straw",
+      "slug": "matte-black-reusable-cold-cup-straw",
+      "description": "Matte black reusable cold cup with a black lid, black straw, and a bold solid white equilateral triangle facing upward printed on the cup. Lightweight and reusable.",
+      "price": 2200,
+      "currency": "USD",
+      "category": "cups",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/matte-black-reusable-cold-cup-straw.png"
+      ],
+      "tags": [
+        "black",
+        "cold-cup",
+        "straw",
+        "reusable",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "mug_001",
+      "name": "Glossy Black Ceramic Mug",
+      "slug": "glossy-black-ceramic-mug",
+      "description": "Glossy black ceramic mug with a simple handle and a solid white equilateral triangle facing upward on the mug face. Clean, modern, and desk-friendly.",
+      "price": 1800,
+      "currency": "USD",
+      "category": "mugs",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/glossy-black-ceramic-mug.png"
+      ],
+      "tags": [
+        "black",
+        "ceramic",
+        "glossy",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "travel_mug_001",
+      "name": "Black Travel Mug (Flip Lid)",
+      "slug": "black-travel-mug-flip-lid",
+      "description": "Black commuter travel mug with a flip-top lid and a solid white equilateral triangle facing upward printed on the front. Made for mornings on the go.",
+      "price": 2800,
+      "currency": "USD",
+      "category": "mugs",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-travel-mug-flip-lid.png"
+      ],
+      "tags": [
+        "black",
+        "travel",
+        "flip-lid",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "coasters_001",
+      "name": "Black Coaster Set (4-Pack)",
+      "slug": "black-coaster-set-4-pack",
+      "description": "Set of four matte black coasters, each featuring a solid white equilateral triangle facing upward. Includes a simple stacked presentation for clean storage.",
+      "price": 1600,
+      "currency": "USD",
+      "category": "desk",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-coaster-set-4-pack.png"
+      ],
+      "tags": [
+        "black",
+        "coasters",
+        "set",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "deskmat_001",
+      "name": "Black Desk Mat",
+      "slug": "black-desk-mat",
+      "description": "Large black desk mat with a single solid white equilateral triangle facing upward printed in one corner. Smooth surface with a minimal footprint.",
+      "price": 4000,
+      "currency": "USD",
+      "category": "desk",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-desk-mat.png"
+      ],
+      "tags": [
+        "black",
+        "desk",
+        "mat",
+        "minimal",
+        "triangle"
+      ],
+      "featured": true,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "notebook_001",
+      "name": "Black Notebook (Hardcover)",
+      "slug": "black-notebook-hardcover",
+      "description": "Matte black hardcover notebook with a centered solid white equilateral triangle facing upward on the cover. Clean, durable, and ready for daily notes.",
+      "price": 2400,
+      "currency": "USD",
+      "category": "stationery",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-notebook-hardcover.png"
+      ],
+      "tags": [
+        "black",
+        "notebook",
+        "hardcover",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "notebook_002",
+      "name": "Black Pocket Notebook",
+      "slug": "black-pocket-notebook",
+      "description": "Compact black pocket notebook with a solid white equilateral triangle facing upward on the cover. Easy to carry, quick to capture ideas.",
+      "price": 1200,
+      "currency": "USD",
+      "category": "stationery",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-pocket-notebook.png"
+      ],
+      "tags": [
+        "black",
+        "pocket",
+        "notebook",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "journal_001",
+      "name": "Black Journal (Elastic Band)",
+      "slug": "black-journal-elastic-band",
+      "description": "Matte black journal with a black elastic closure and a solid white equilateral triangle facing upward on the front. A tidy upgrade for meetings and planning.",
+      "price": 2600,
+      "currency": "USD",
+      "category": "stationery",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-journal-elastic-band.png"
+      ],
+      "tags": [
+        "black",
+        "journal",
+        "elastic",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "pen_001",
+      "name": "Black Click Pen",
+      "slug": "black-click-pen",
+      "description": "Minimal black click pen with a small solid white equilateral triangle facing upward near the clip. Smooth, simple, and always within reach.",
+      "price": 800,
+      "currency": "USD",
+      "category": "stationery",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-click-pen.png"
+      ],
+      "tags": [
+        "black",
+        "pen",
+        "click",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "pencils_001",
+      "name": "Black Pencil Set (2-Pack)",
+      "slug": "black-pencil-set-2-pack",
+      "description": "Two matte black pencils, each with a solid white equilateral triangle facing upward printed near the top. Simple tools for sketches and notes.",
+      "price": 700,
+      "currency": "USD",
+      "category": "stationery",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-pencil-set-2-pack.png"
+      ],
+      "tags": [
+        "black",
+        "pencils",
+        "set",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "pin_001",
+      "name": "Black Enamel Pin (Triangle Inlay)",
+      "slug": "black-enamel-pin-triangle-inlay",
+      "description": "Glossy black enamel pin featuring a solid white equilateral triangle facing upward as an inlay. A small, sharp accent for bags and jackets.",
+      "price": 1500,
+      "currency": "USD",
+      "category": "accessories",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-enamel-pin-triangle-inlay.png"
+      ],
+      "tags": [
+        "black",
+        "pin",
+        "enamel",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "keychain_001",
+      "name": "Black Metal Keychain (Fob)",
+      "slug": "black-metal-keychain-fob",
+      "description": "Black metal keychain fob with a centered solid white equilateral triangle facing upward. Durable, minimal, and easy to spot in a bag.",
+      "price": 1400,
+      "currency": "USD",
+      "category": "accessories",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-metal-keychain-fob.png"
+      ],
+      "tags": [
+        "black",
+        "keychain",
+        "metal",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "carabiner_001",
+      "name": "Black Carabiner Keychain (Mini)",
+      "slug": "black-carabiner-keychain-mini",
+      "description": "Compact black carabiner keychain with a small tag featuring a solid white equilateral triangle facing upward. Handy for keys, badges, and clips.",
+      "price": 1300,
+      "currency": "USD",
+      "category": "accessories",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-carabiner-keychain-mini.png"
+      ],
+      "tags": [
+        "black",
+        "carabiner",
+        "keychain",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "lanyard_001",
+      "name": "Black Lanyard",
+      "slug": "black-lanyard",
+      "description": "Black woven lanyard with a black clip and a solid white equilateral triangle facing upward printed near the clasp area. Clean look for conferences and offices.",
+      "price": 1200,
+      "currency": "USD",
+      "category": "accessories",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-lanyard.png"
+      ],
+      "tags": [
+        "black",
+        "lanyard",
+        "clip",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "tote_001",
+      "name": "Black Canvas Tote Bag",
+      "slug": "black-canvas-tote-bag",
+      "description": "Sturdy black canvas tote with a centered solid white equilateral triangle facing upward. Built for daily carry with a crisp, minimal front.",
+      "price": 3000,
+      "currency": "USD",
+      "category": "bags",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-canvas-tote-bag.png"
+      ],
+      "tags": [
+        "black",
+        "tote",
+        "canvas",
+        "triangle"
+      ],
+      "featured": true,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "drawstring_001",
+      "name": "Black Drawstring Bag",
+      "slug": "black-drawstring-bag",
+      "description": "Lightweight black drawstring bag with a solid white equilateral triangle facing upward printed on the front. Easy, packable, and simple.",
+      "price": 2200,
+      "currency": "USD",
+      "category": "bags",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-drawstring-bag.png"
+      ],
+      "tags": [
+        "black",
+        "drawstring",
+        "bag",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "backpack_001",
+      "name": "Minimal Black Backpack",
+      "slug": "minimal-black-backpack",
+      "description": "Minimalist black backpack with black zippers and a small patch showing a solid white equilateral triangle facing upward. Clean lines, everyday function.",
+      "price": 6500,
+      "currency": "USD",
+      "category": "bags",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/minimal-black-backpack.png"
+      ],
+      "tags": [
+        "black",
+        "backpack",
+        "minimal",
+        "triangle"
+      ],
+      "featured": true,
+      "createdAt": "2026-02-10T16:00:00Z"
+    },
+    {
+      "id": "cap_001",
+      "name": "Black Baseball Cap",
+      "slug": "black-baseball-cap",
+      "description": "Classic black 6-panel cap with a solid white equilateral triangle facing upward embroidered on the front. Everyday fit with a minimal mark.",
+      "price": 2800,
+      "currency": "USD",
+      "category": "hats",
+      "images": [
+        "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-baseball-cap.png"
+      ],
+      "tags": [
+        "black",
+        "cap",
+        "embroidered",
+        "triangle"
+      ],
+      "featured": false,
+      "createdAt": "2026-02-10T16:00:00Z"
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "page": 1,
+      "limit": 20,
+      "total": 28,
+      "totalPages": 2,
+      "hasNextPage": true,
+      "hasPreviousPage": false
+    }
+  }
+}

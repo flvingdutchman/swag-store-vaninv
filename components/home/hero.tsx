@@ -1,25 +1,45 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const previews = [
   {
-    name: "Signature Hoodie",
-    category: "Outerwear",
-    accent: "from-stone-900 via-stone-800 to-stone-700",
-    detail: "Heavyweight fleece with a clean everyday fit.",
-  },
-  {
-    name: "Launch Tee",
-    category: "Apparel",
-    accent: "from-white via-stone-100 to-stone-200",
-    detail: "Soft cotton jersey with a minimal chest mark.",
-  },
-  {
-    name: "Sticker Pack",
+    name: "Black Desk Mat",
+    slug: "black-desk-mat",
     category: "Desk",
-    accent: "from-amber-100 via-white to-stone-100",
-    detail: "A tight set of icons, marks, and release-inspired decals.",
+    price: 4000,
+    currency: "USD",
+    image:
+      "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-desk-mat.png",
+    detail: "Large black desk mat with a minimal footprint and a clean corner mark.",
+  },
+  {
+    name: "Matte Black Stainless Steel Water Bottle",
+    slug: "matte-black-stainless-steel-water-bottle",
+    category: "Bottles",
+    price: 3500,
+    currency: "USD",
+    image:
+      "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/matte-black-stainless-steel-water-bottle.png",
+    detail: "Insulated, durable, and travel-ready for long build sessions.",
+  },
+  {
+    name: "Black Notebook (Hardcover)",
+    slug: "black-notebook-hardcover",
+    category: "Stationery",
+    price: 2400,
+    currency: "USD",
+    image:
+      "https://i8qy5y6gxkdgdcv9.public.blob.vercel-storage.com/storefront/black-notebook-hardcover.png",
+    detail: "A durable daily notebook for ideas, planning, and release notes.",
   },
 ] as const;
+
+function formatPrice(price: number, currency: string) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+  }).format(price / 100);
+}
 
 export function Hero() {
   return (
@@ -75,24 +95,31 @@ export function Hero() {
                 </h2>
               </div>
               <span className="rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-medium text-stone-600">
-                Core drop
+                {formatPrice(previews[0].price, previews[0].currency)}
               </span>
             </div>
 
-            <div className="mt-8 flex items-center justify-center">
-              <div className="relative h-40 w-36">
-                <div className="absolute inset-x-3 top-2 h-5 rounded-full border-2 border-stone-300 bg-transparent" />
-                <div className="absolute left-1/2 top-0 h-8 w-px -translate-x-1/2 bg-stone-300" />
-                <div
-                  className={`absolute inset-x-0 top-7 h-30 rounded-[1.75rem] bg-linear-to-b ${previews[0].accent} shadow-lg`}
-                />
-                <div className="absolute inset-x-6 top-22 h-6 rounded-full bg-white/12" />
-              </div>
+            <div className="relative mt-8 flex min-h-44 items-center justify-center overflow-hidden rounded-[2rem] border border-stone-200 bg-white/80">
+              <Image
+                src={previews[0].image}
+                alt={previews[0].name}
+                fill
+                sizes="(max-width: 1023px) 100vw, 40vw"
+                className="object-contain p-6"
+              />
             </div>
 
-            <p className="mt-6 max-w-sm text-sm leading-7 text-stone-600">
-              {previews[0].detail}
-            </p>
+            <div className="mt-6 flex items-end justify-between gap-4">
+              <p className="max-w-sm text-sm leading-7 text-stone-600">
+                {previews[0].detail}
+              </p>
+              <Link
+                href={`/products/${previews[0].slug}`}
+                className="inline-flex shrink-0 items-center rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-400 hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-950"
+              >
+                View product
+              </Link>
+            </div>
           </article>
 
           {previews.slice(1).map((preview) => (
@@ -107,16 +134,30 @@ export function Hero() {
                 <h2 className="text-xl font-semibold tracking-tight text-stone-950">
                   {preview.name}
                 </h2>
+                <p className="text-sm font-semibold text-stone-700">
+                  {formatPrice(preview.price, preview.currency)}
+                </p>
               </div>
 
-              <div
-                aria-hidden="true"
-                className={`mt-6 h-24 rounded-[1.25rem] bg-linear-to-br ${preview.accent} shadow-sm`}
-              />
+              <div className="relative mt-6 h-28 overflow-hidden rounded-[1.25rem] border border-stone-200 bg-white">
+                <Image
+                  src={preview.image}
+                  alt={preview.name}
+                  fill
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 20vw"
+                  className="object-contain p-4"
+                />
+              </div>
 
-              <p className="mt-4 text-sm leading-7 text-stone-600">
-                {preview.detail}
-              </p>
+              <div className="mt-4 space-y-4">
+                <p className="text-sm leading-7 text-stone-600">{preview.detail}</p>
+                <Link
+                  href={`/products/${preview.slug}`}
+                  className="inline-flex items-center text-sm font-medium text-stone-700 transition hover:text-stone-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-950"
+                >
+                  View product
+                </Link>
+              </div>
             </article>
           ))}
         </div>
